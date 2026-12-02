@@ -2,11 +2,11 @@
 
 通过 Ace Data Cloud 合成语音，并按**同一个任务 ID**查询 Fish Audio 异步任务。Piece 提供 **Synthesize Fish Audio speech** 和 **Get Fish Audio task** 两个动作。[English](README.md)
 
-**分发方式：**在 Activepieces 实例中将 `@acedatacloud/piece-fish-audio@0.1.1` 作为自定义 Piece 安装。公开 npm 包不会自动进入 Activepieces 共享目录。
+**分发方式：**在 Activepieces 实例中将 `@acedatacloud/piece-fish-audio`（本源码目标为 `0.1.5`，已发布版本请查看 npm） 作为自定义 Piece 安装。公开 npm 包不会自动进入 Activepieces 共享目录。
 
 ## 安装与连接
 
-Activepieces 0.92.2+ 中进入 **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**，填写 `@acedatacloud/piece-fish-audio` 和版本 `0.1.4`。在流程中搜索 **Fish Audio**，核对 Ace Data Cloud Logo 和两个动作。
+Activepieces 0.92.2+ 中进入 **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**，填写 `@acedatacloud/piece-fish-audio` 和已发布版本（本次目标为 `0.1.5`）。在流程中搜索 **Fish Audio**，核对 Fish Audio 图标和两个动作。
 
 1. 在 [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) 注册或登录。页面会自动准备好**通用应用**卡片。若卡片尚无 Key，请先选择**创建 API Key**。
 2. 使用**通用应用**卡片，并确认账号具备 **Fish Audio** 权限。通用 Key 可访问账号已获授权的服务；专用 Key 仅限对应服务。
