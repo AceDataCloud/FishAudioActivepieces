@@ -57,6 +57,10 @@ export const synthesizeSpeech = createAction({
         callback_url: 'https://api.acedata.cloud/health',
       },
     });
+    if (response !== null && typeof response === 'object' && !Array.isArray(response) &&
+        ((response as Record<string, unknown>).success === false || (response as Record<string, unknown>).error)) {
+      throw new Error('The speech request was not accepted. Inspect request history before submitting again.');
+    }
     const taskId = fishAudioClient.taskIdFromSubmission(response);
     if (taskId) {
       return { task_id: taskId, status: 'pending', success: false, media_urls: [] };
