@@ -23,7 +23,7 @@ export const getTask = createAction({
     const response = await fishAudioClient.post({
       token: context.auth.secret_text,
       path: '/fish/tasks',
-      body: { id: taskId },
+      body: { action: 'retrieve', id: taskId },
     });
     return fishAudioClient.normalizeTask({ body: response, taskId });
   },

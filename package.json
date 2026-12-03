@@ -1,6 +1,6 @@
 {
   "name": "@acedatacloud/piece-fish-audio",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Fish Audio text-to-speech and task lookup through Ace Data Cloud for Activepieces",
   "type": "commonjs",
   "main": "./dist/src/index.js",
@@ -24,7 +24,6 @@
   "bugs": "https://github.com/AceDataCloud/FishAudioActivepieces/issues",
   "license": "MIT",
   "dependencies": {
-    "@activepieces/pieces-common": "0.12.5",
     "@activepieces/pieces-framework": "0.32.0"
   },
   "devDependencies": {

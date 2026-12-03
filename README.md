@@ -2,11 +2,11 @@
 
 Synthesize speech through Ace Data Cloud and retrieve an asynchronous Fish Audio task by the **same task ID**. The Piece has **Synthesize Fish Audio speech** and **Get Fish Audio task** actions. [中文指南](README.zh-CN.md)
 
-**Distribution:** Install `@acedatacloud/piece-fish-audio` (this source targets `0.1.5`; check npm for the published version) as a custom Piece in your Activepieces instance. A public npm package does not automatically enter the shared Activepieces catalog.
+**Distribution:** Install `@acedatacloud/piece-fish-audio` (this source targets `0.1.6`; check npm for the published version) as a custom Piece in your Activepieces instance. A public npm package does not automatically enter the shared Activepieces catalog.
 
 ## Install and connect
 
-In Activepieces 0.92.2+, open **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**. Enter `@acedatacloud/piece-fish-audio` and the published version (this release targets `0.1.5`). Search for **Fish Audio** when adding a flow action, then check the Fish Audio icon and both actions.
+In Activepieces 0.92.2+, open **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**. Enter `@acedatacloud/piece-fish-audio` and the published version (this release targets `0.1.6`). Search for **Fish Audio** when adding a flow action, then check the Fish Audio icon and both actions.
 
 1. Register or sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). The page prepares your **General Application** card automatically. If the card has no key, select **Create API Key** first.
 2. Use the **General Application** card and confirm your account has **Fish Audio** access. A General key can access the services your account is entitled to use; a service-specific key is limited to that service.
@@ -25,6 +25,8 @@ The [credential-free quickstart flow](https://raw.githubusercontent.com/AceDataC
 This first Piece supports text-to-speech with three published engines, MP3/WAV output and an optional existing voice ID. It does not yet expose voice creation, one-shot references, prosody controls, or the full Fish Audio API. Synthesis cost depends on the current price and text length.
 
 An isolated Activepieces CE 0.92.2 instance accepted the build archive and ran **Get Fish Audio task** against an existing completed task. The flow returned `succeeded` and one final audio URL. The synthesis action has not submitted a new paid request in this validation.
+
+Pending previews are withheld from `result` and `media_urls`. A completed task without a final media URL is reported as failed; inspect the original task and trace.
 
 ## Troubleshoot
 

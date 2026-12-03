@@ -1,0 +1,436 @@
+{
+  "logoSha256": "48efe1dc469487d521b2fe755e9a63799a6df2752b35ac35977f1b3334e8b98c",
+  "cases": [
+    {
+      "name": "submit_once",
+      "action": "synthesize_speech",
+      "input": {
+        "text": "Hello world",
+        "model": "s2-pro",
+        "format": "mp3"
+      },
+      "route": "/fish/tts",
+      "request": {
+        "text": "Hello world",
+        "format": "mp3",
+        "async": true,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "fish-audio-fixture-original"
+        }
+      },
+      "expected": {
+        "task_id": "fish-audio-fixture-original",
+        "status": "pending",
+        "success": false,
+        "media_urls": []
+      },
+      "error": null,
+      "headers": {
+        "model": "s2-pro"
+      }
+    },
+    {
+      "name": "pending_original",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-fixture-original"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-fixture-original"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-fixture-original",
+          "trace_id": "fixture-trace",
+          "finished_at": null,
+          "response": {
+            "success": true,
+            "task_id": "fish-audio-fixture-original",
+            "data": [
+              {
+                "audio_url": "https://example.test/preview.mp3"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "task_id": "fish-audio-fixture-original",
+        "status": "pending",
+        "success": false,
+        "trace_id": "fixture-trace",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "succeeded_original",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-fixture-original"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-fixture-original"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-fixture-original",
+          "trace_id": "fixture-trace",
+          "finished_at": 12345,
+          "response": "{\"success\": true, \"task_id\": \"fish-audio-fixture-original\", \"trace_id\": \"fixture-trace\", \"data\": [{\"audio_url\": \"https://example.test/final.mp3\"}]}"
+        }
+      },
+      "expected": {
+        "task_id": "fish-audio-fixture-original",
+        "status": "succeeded",
+        "success": true,
+        "trace_id": "fixture-trace",
+        "media_urls": [
+          "https://example.test/final.mp3"
+        ],
+        "result": {
+          "success": true,
+          "task_id": "fish-audio-fixture-original",
+          "trace_id": "fixture-trace",
+          "data": [
+            {
+              "audio_url": "https://example.test/final.mp3"
+            }
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "missing_finish_time",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-no-finish"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-no-finish"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-no-finish",
+          "response": {
+            "status": "succeeded",
+            "audio_url": "https://example.test/preview.mp3"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "fish-audio-no-finish",
+        "status": "pending",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "finished_without_media",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-no-media"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-no-media"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-no-media",
+          "finished_at": 12345,
+          "response": {
+            "success": true,
+            "data": []
+          }
+        }
+      },
+      "expected": {
+        "task_id": "fish-audio-no-media",
+        "status": "failed",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {}
+      },
+      "error": null
+    },
+    {
+      "name": "failed_task",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-failed"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-failed"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-failed",
+          "finished_at": 12345,
+          "response": {
+            "success": false,
+            "task_id": "fish-audio-failed",
+            "error": {
+              "message": "fixture private"
+            },
+            "audio_url": "https://example.test/preview.mp3"
+          }
+        }
+      },
+      "expected": {
+        "task_id": "fish-audio-failed",
+        "status": "failed",
+        "success": false,
+        "trace_id": "",
+        "media_urls": [],
+        "result": {
+          "success": false,
+          "task_id": "fish-audio-failed",
+          "error": "Task failed; inspect its task or trace ID."
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "mismatched_task",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-exact"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-exact"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-wrong",
+          "finished_at": 12345,
+          "response": {
+            "success": true,
+            "task_id": "fish-audio-fixture-original",
+            "trace_id": "fixture-trace",
+            "data": [
+              {
+                "audio_url": "https://example.test/final.mp3"
+              }
+            ]
+          }
+        }
+      },
+      "expected": null,
+      "error": "matching task"
+    },
+    {
+      "name": "mismatched_response",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-exact2"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-exact2"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-exact2",
+          "finished_at": 12345,
+          "response": {
+            "success": true,
+            "task_id": "fish-audio-wrong",
+            "audio_url": "https://example.test/final.mp3"
+          }
+        }
+      },
+      "expected": null,
+      "error": "original task"
+    },
+    {
+      "name": "mismatched_trace",
+      "action": "get_task",
+      "input": {
+        "taskId": "fish-audio-exact3"
+      },
+      "route": "/fish/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "fish-audio-exact3"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "fish-audio-exact3",
+          "finished_at": 12345,
+          "trace_id": "one",
+          "response": {
+            "success": true,
+            "task_id": "fish-audio-exact3",
+            "trace_id": "two",
+            "audio_url": "https://example.test/final.mp3"
+          }
+        }
+      },
+      "expected": null,
+      "error": "task trace"
+    },
+    {
+      "name": "rate_limit_once",
+      "action": "synthesize_speech",
+      "input": {
+        "text": "Rate limit fixture",
+        "model": "s2-pro",
+        "format": "mp3"
+      },
+      "route": "/fish/tts",
+      "request": {
+        "text": "Rate limit fixture",
+        "format": "mp3",
+        "async": true,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture private"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429",
+      "headers": {
+        "model": "s2-pro"
+      }
+    },
+    {
+      "name": "missing_task_id",
+      "action": "synthesize_speech",
+      "input": {
+        "text": "Missing task fixture",
+        "model": "s2-pro",
+        "format": "mp3"
+      },
+      "route": "/fish/tts",
+      "request": {
+        "text": "Missing task fixture",
+        "format": "mp3",
+        "async": true,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": null,
+      "error": "request history",
+      "headers": {
+        "model": "s2-pro"
+      }
+    },
+    {
+      "name": "rejected_submission",
+      "action": "synthesize_speech",
+      "input": {
+        "text": "Rejected fixture",
+        "model": "s2-pro",
+        "format": "mp3"
+      },
+      "route": "/fish/tts",
+      "request": {
+        "text": "Rejected fixture",
+        "format": "mp3",
+        "async": true,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "error": "fixture private",
+          "task_id": "uncertain"
+        }
+      },
+      "expected": null,
+      "error": "not accepted",
+      "headers": {
+        "model": "s2-pro"
+      }
+    },
+    {
+      "name": "empty_input",
+      "action": "synthesize_speech",
+      "input": {
+        "text": " ",
+        "model": "s2-pro",
+        "format": "mp3"
+      },
+      "route": "/fish/tts",
+      "request": null,
+      "response": {
+        "status": 200,
+        "body": null
+      },
+      "expected": null,
+      "error": "Text to speak"
+    },
+    {
+      "name": "direct_audio",
+      "action": "synthesize_speech",
+      "input": {
+        "text": "Direct audio fixture",
+        "model": "s2-pro",
+        "format": "mp3"
+      },
+      "route": "/fish/tts",
+      "request": {
+        "text": "Direct audio fixture",
+        "format": "mp3",
+        "async": true,
+        "callback_url": "https://api.acedata.cloud/health"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "audio_url": "https://example.test/final.mp3"
+        }
+      },
+      "expected": {
+        "task_id": "",
+        "status": "succeeded",
+        "success": true,
+        "media_urls": [
+          "https://example.test/final.mp3"
+        ]
+      },
+      "error": null,
+      "headers": {
+        "model": "s2-pro"
+      }
+    }
+  ]
+}
