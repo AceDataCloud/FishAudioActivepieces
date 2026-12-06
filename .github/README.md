@@ -4,7 +4,7 @@
 
 Synthesize speech through Ace Data Cloud and retrieve an asynchronous Fish Audio task by the **same task ID**. The Piece has **Synthesize Fish Audio speech** and **Get Fish Audio task** actions. [中文指南](../README.zh-CN.md)
 
-**Distribution:** Install `@acedatacloud/piece-fish-audio` (this source targets `0.1.5`; check npm for the published version) as a custom Piece in your Activepieces instance. A public npm package does not automatically enter the shared Activepieces catalog.
+**Distribution:** Install `@acedatacloud/piece-fish-audio` (this source targets `0.1.7`; check npm for the published version) as a custom Piece in your Activepieces instance. A public npm package does not automatically enter the shared Activepieces catalog.
 
 ## Install and connect
 
